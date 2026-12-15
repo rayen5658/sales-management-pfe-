@@ -59,13 +59,13 @@ function RootRedirect() {
 
 // Sets document.title for public pages that don't go through TopBar
 const PUBLIC_TITLES = {
-  '/':               'Dynamix Services',
-  '/welcome':        'Welcome — Dynamix Services',
-  '/login':          'Sign In — Dynamix Services',
-  '/reset-password': 'Reset Password — Dynamix Services',
-  '/client/login':   'Client Portal — Dynamix Services',
-  '/client/portal':  'My Portal — Dynamix Services',
-  '/client/orders':  'My Orders — Dynamix Services',
+  '/':               'Sales Management System',
+  '/welcome':        'Welcome — Sales Management System',
+  '/login':          'Sign In — Sales Management System',
+  '/reset-password': 'Reset Password — Sales Management System',
+  '/client/login':   'Client Portal — Sales Management System',
+  '/client/portal':  'My Portal — Sales Management System',
+  '/client/orders':  'My Orders — Sales Management System',
 };
 
 function PublicTitleSetter() {

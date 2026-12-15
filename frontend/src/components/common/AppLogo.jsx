@@ -86,7 +86,7 @@ export default function AppLogo({ size = 36, showText = true, inverted = false, 
       {/* ── Wordmark ── */}
       {showText && (
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 1 }}>
-          {/* "Dynamix" — bold, rounded, purple */}
+          {/* "Sales" — bold, rounded, purple */}
           <span style={{
             fontSize: titleSize,
             fontWeight: 900,
@@ -96,20 +96,20 @@ export default function AppLogo({ size = 36, showText = true, inverted = false, 
             fontFamily: '"Nunito", "Varela Round", "Trebuchet MS", system-ui, sans-serif',
             whiteSpace: 'nowrap',
           }}>
-            Dynamix
+            Sales
           </span>
-          {/* "services" — lighter, spaced, red */}
+          {/* "Management System" — lighter, spaced, red */}
           <span style={{
             fontSize: subSize,
             fontWeight: 700,
             color: subColor,
-            letterSpacing: '0.12em',
+            letterSpacing: '0.06em',
             textTransform: 'lowercase',
             lineHeight: 1,
             fontFamily: '"Nunito", "Varela Round", "Trebuchet MS", system-ui, sans-serif',
             whiteSpace: 'nowrap',
           }}>
-            services
+            management system
           </span>
         </div>
       )}

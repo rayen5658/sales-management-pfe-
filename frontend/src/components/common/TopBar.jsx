@@ -57,8 +57,8 @@ export default function TopBar() {
   // ── Update browser tab title per page ──────────────────────────────────────
   useEffect(() => {
     document.title = meta?.title
-      ? `${meta.title} — Dynamix Services`
-      : 'Dynamix Services';
+      ? `${meta.title} — Sales Management System`
+      : 'Sales Management System';
   }, [meta?.title]);
 
   const initials = `${user?.firstname?.[0] || ''}${user?.lastname?.[0] || ''}`.toUpperCase();

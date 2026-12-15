@@ -6,12 +6,24 @@ import DarkModeToggle from '../components/common/DarkModeToggle';
 import PulseWave from '../components/common/PulseWave';
 import './Welcome.css';
 
+// True when the user asked the OS for reduced motion — we skip decorative
+// animations entirely (CSS handles the rest via a global media query).
+const REDUCED_MOTION =
+  typeof window !== 'undefined' &&
+  window.matchMedia &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // Animates a number smoothly toward `target` whenever it changes (ease-out).
 function useAnimatedNumber(target, duration = 1200) {
   const [value, setValue] = useState(target);
   const fromRef = useRef(target);
 
   useEffect(() => {
+    if (REDUCED_MOTION || duration <= 0) {
+      setValue(target);
+      fromRef.current = target;
+      return;
+    }
     const from = fromRef.current;
     const start = performance.now();
     let raf;
@@ -48,7 +60,7 @@ function Tilt3DCard({ children, className }) {
 
   const handleMouseMove = (e) => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || REDUCED_MOTION) return;
     const rect = el.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;
@@ -84,6 +96,7 @@ function LiveMockDashboard() {
   const mockRef = useRef(null);
 
   useEffect(() => {
+    if (REDUCED_MOTION) return; // keep the first snapshot static instead of cycling
     const id = setInterval(() => setTickIndex(i => (i + 1) % KPI_TICKS.length), 3800);
     return () => clearInterval(id);
   }, []);
@@ -106,7 +119,7 @@ function LiveMockDashboard() {
   // depth effect, and eases back flat when the mouse leaves.
   const handleMouseMove = (e) => {
     const el = mockRef.current;
-    if (!el) return;
+    if (!el || REDUCED_MOTION) return;
     const rect = el.getBoundingClientRect();
     const x = (e.clientX - rect.left) / rect.width - 0.5;
     const y = (e.clientY - rect.top) / rect.height - 0.5;

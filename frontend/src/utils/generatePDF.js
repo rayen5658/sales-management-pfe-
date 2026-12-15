@@ -37,7 +37,7 @@ export function generateInvoicePDF(order, lines) {
   // Subtitle
   doc.setFontSize(9);
   doc.setFont('helvetica', 'normal');
-  doc.text('Sales Management Application — Dynamix Services', 14, 23);
+  doc.text('Sales Management System', 14, 23);
 
   // INVOICE label on the right
   doc.setFontSize(22);
@@ -202,7 +202,7 @@ export function generateInvoicePDF(order, lines) {
   doc.setTextColor(...MUTED);
   doc.setFontSize(8);
   doc.setFont('helvetica', 'normal');
-  doc.text('SalesManager — Dynamix Services', 14, footerY);
+  doc.text('Sales Management System', 14, footerY);
   doc.text(`Document generated on ${new Date().toLocaleDateString('en-GB')} at ${new Date().toLocaleTimeString('en-GB')}`, pageW - 14, footerY, { align: 'right' });
 
   // ── Save ──

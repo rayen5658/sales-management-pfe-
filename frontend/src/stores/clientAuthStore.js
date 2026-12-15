@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import axios from 'axios';
 
-const BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+const BASE = import.meta.env.VITE_API_BASE_URL || '/api';
 
 export const useClientAuthStore = create(
   persist(

@@ -1,6 +1,7 @@
-# GestionVentes — Sales Management System
+# Sales Management System
 
-A full-stack B2B sales management application built as a final-year project (PFE). It covers the complete sales cycle: product catalog, client management, order lifecycle, real-time analytics, and a dedicated client portal — with role-based access control across three staff roles.
+Full-stack B2B sales management application — product catalog, client management,
+order lifecycle, real-time analytics, and a client portal with role-based access.
 
 ---
 
@@ -110,6 +111,28 @@ npm run dev
 ```
 
 Frontend runs on **http://localhost:5173**
+
+### Run everything with one command (recommended)
+
+For normal use you do **not** need two terminals. Build the frontend once, then
+the backend serves the whole app (React build + API) from a single port:
+
+```bash
+npm run setup   # first time only: installs backend + frontend dependencies
+npm run app     # builds the frontend, then starts the single server
+```
+
+Then open **http://localhost:5000** — login page, dashboard, client portal and
+API all come from that one URL. After changing frontend code, run `npm run build`
+(or `npm run app`) again; backend-only changes just need a restart.
+
+On Windows you can also double-click **`Start GestionVentes.bat`** in the repo
+root — it builds on first run, starts the server, and opens your browser at
+`http://localhost:5000` automatically. Keep using `npm run dev` inside
+`frontend/` only while actively developing the UI (hot reload).
+
+Note: the database (PostgreSQL) must be running as usual — that is a service,
+not a terminal command.
 
 ---
 
@@ -229,4 +252,4 @@ Frontend tests use Vitest + React Testing Library.
 
 ## License
 
-PFE project — Dynamix Services · 2026
+PFE project · Sales Management System · 2026

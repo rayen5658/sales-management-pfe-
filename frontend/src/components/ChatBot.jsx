@@ -33,7 +33,7 @@ export default function ChatBot() {
     setLoading(true);
 
     try {
-      const apiUrl = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+      const apiUrl = import.meta.env.VITE_API_BASE_URL || '/api';
       
       const response = await fetch(`${apiUrl}/chatbot/chat`, {
         method: 'POST',
