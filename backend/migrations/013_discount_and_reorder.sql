@@ -15,7 +15,3 @@ ALTER TABLE sales_order
 --    NULL means no alert configured for that product.
 ALTER TABLE product
   ADD COLUMN IF NOT EXISTS reorder_level INTEGER DEFAULT NULL;
-
--- 2b. Same for product variants.
-ALTER TABLE product_variant
-  ADD COLUMN IF NOT EXISTS reorder_level INTEGER DEFAULT NULL;

@@ -1,0 +1,2 @@
+ALTER TABLE product_variant
+  ADD COLUMN IF NOT EXISTS reorder_level INTEGER DEFAULT NULL;

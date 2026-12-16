@@ -4,7 +4,7 @@ services:
     name: sales-management-system
     runtime: node
     region: frankfurt       # closest to Tunisia
-    plan: free
+    plan: free              # temporary preview only; not for real customer data
     rootDir: .              # repo root
     buildCommand: bash build.sh
     startCommand: node backend/render-start.js
@@ -16,6 +16,8 @@ services:
         value: production
       - key: DB_SSL
         value: "true"
+      - key: SEED_DEMO_DATA
+        value: "false"
 
       # These reference the managed Postgres below by its service name.
       - key: DB_HOST
@@ -39,27 +41,16 @@ services:
           name: sales-management-db
           property: password
 
-      # Secrets — set these in the Render dashboard under Environment after deploy
-      # (they are listed here as "sync: false" so Render reminds you to fill them in)
+      # Required secrets — provide them through Render; never store them in git.
       - key: JWT_SECRET
         sync: false
-      - key: FRONTEND_URL
-        sync: false          # set to your Render app URL, e.g. https://sales-management-system.onrender.com
-      - key: ENCRYPTION_KEY
+      - key: INITIAL_ADMIN_EMAIL
         sync: false
-      - key: GEMINI_API_KEY
-        sync: false
-      - key: SMTP_HOST
-        sync: false
-      - key: SMTP_PORT
-        sync: false
-      - key: SMTP_USER
-        sync: false
-      - key: SMTP_PASS
+      - key: INITIAL_ADMIN_PASSWORD
         sync: false
 
   # ── Managed PostgreSQL database ────────────────────────────────────────────
 databases:
   - name: sales-management-db
-    plan: free
+    plan: free              # Render free Postgres expires after 30 days
     region: frankfurt

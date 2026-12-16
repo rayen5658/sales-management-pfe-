@@ -1,5 +1,30 @@
 # Deploying GestionVentes
 
+## Temporary public preview on Render
+
+The repository includes a Render Blueprint in `render.yaml`. This configuration
+uses Render's free web service and free PostgreSQL database for a temporary
+preview only: free web services sleep when idle, and free PostgreSQL databases
+expire after 30 days. Do not enter real customer or business data. For ongoing
+production use, choose paid hosting with database backups.
+
+1. Push or merge the deployment changes to the GitHub branch you want Render to
+   deploy.
+2. In Render, choose **New > Blueprint**, connect this repository, and deploy
+   the Blueprint from `render.yaml`.
+3. When prompted, set `JWT_SECRET` to a random value of at least 32 characters,
+   plus `INITIAL_ADMIN_EMAIL` and a unique `INITIAL_ADMIN_PASSWORD` of at least
+   12 characters. Enter secrets only in Render's environment settings.
+4. Open the Render service URL and sign in with the administrator email and
+   password you configured. The database starts empty; add your own demo
+   products and records through the app.
+
+The service automatically uses Render's assigned URL for app links. The
+Blueprint disables sample-data migrations by default. Optional email,
+payment, and AI integrations are not configured in this preview.
+
+## Production deployment on a VPS
+
 This runs the whole app (database, backend, frontend) as three Docker containers with
 automatic HTTPS. Once it's running, it stays running — survives reboots, restarts
 itself if a container crashes, and needs zero manual `npm run dev` ever again.

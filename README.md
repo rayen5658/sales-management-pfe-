@@ -168,15 +168,13 @@ VITE_API_BASE_URL=http://localhost:5000/api
 
 ---
 
-## Demo Credentials
+## First Administrator
 
-### Admin / Staff Portal (`/login` → Admin / Staff)
-
-| Role | Email | Password |
-|---|---|---|
-| Administrator | `admin@test.com` | `admin123` |
-| Manager | `manager@sales.com` | `manager123` |
-| Sales Agent | `agent@sales.com` | `agent123` |
+There are no shared default staff credentials. On the Render deployment, set
+`INITIAL_ADMIN_EMAIL` and `INITIAL_ADMIN_PASSWORD` in the service environment.
+The startup process creates that administrator only when the database has no
+users; use a unique password of at least 12 characters. Create additional staff
+accounts from the Users page after signing in.
 
 ### Client Portal (`/login` → Client Portal)
 
